@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Meteo Mondiale</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="entete">
+    <h1>Meteo Mondiale</h1>
+    <p id="la-date"></p>
+  </div>
+
+  <div id="contenu">
+
+    <div id="zone-recherche">
+      <h2>Rechercher la meteo</h2>
+
+      <label>Choisir un pays</label>
+      <select id="liste-pays">
+        <option value="">Selectionner un pays</option>
+      </select>
+
+      <label>Choisir une ville</label>
+      <select id="liste-villes" disabled>
+        <option value="">Selectionner une ville</option>
+      </select>
+
+      <button onclick="chercherMeteo()">Voir la meteo</button>
+
+      <p id="message-erreur"></p>
+    </div>
+
+    <p id="chargement" style="display:none">Chargement...</p>
+
+    <div id="zone-resultats" style="display:none">
+
+      <div id="info-pays">
+        <span id="drapeau-pays"></span>
+        <div>
+          <b id="nom-pays"></b>
+          <p id="details-pays"></p>
+        </div>
+      </div>
+
+      <div id="zone-meteo">
+
+        <div id="meteo-principale">
+          <p id="icone-meteo">-</p>
+          <p id="temperature">--</p>
+          <p id="description-meteo">--</p>
+          <p id="nom-ville">--</p>
+        </div>
+
+        <div id="meteo-details">
+          <h3>Details</h3>
+          <p>Humidite : <b id="humidite">--</b> %</p>
+          <p>Vent : <b id="vent">--</b> km/h</p>
+          <p>Ressenti : <b id="ressenti">--</b> C</p>
+          <p>Visibilite : <b id="visibilite">--</b> km</p>
+          <p>Nuages : <b id="nuages">--</b> %</p>
+          <p>Pression : <b id="pression">--</b> hPa</p>
+        </div>
+
+      </div>
+
+      <p id="alerte-meteo" style="display:none"></p>
+
+      <div id="zone-previsions">
+        <h3>Hier et les 5 prochains jours</h3>
+        <div id="liste-jours"></div>
+      </div>
+
+      <div id="detail-jour" style="display:none">
+        <h3 id="titre-detail">Detail</h3>
+        <div id="liste-heures"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
